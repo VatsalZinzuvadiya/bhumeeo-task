@@ -1,0 +1,29 @@
+{
+  "name": "flyer-generator-api",
+  "version": "1.0.0",
+  "description": "Flyer Generator API with MVP architecture for real estate flyers",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon app.js",
+    "start": "node app.js"
+  },
+  "keywords": ["flyer", "generator", "real-estate", "pdf", "api"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "lodash": "^4.17.21",
+    "nodemon": "^3.0.1",
+    "multer": "^1.4.5-lts.1",
+    "puppeteer": "^21.5.2",
+    "sharp": "^0.32.6",
+    "swagger-ui-express": "^5.0.0",
+    "swagger-jsdoc": "^6.2.8",
+    "uuid": "^9.0.1",
+    "joi": "^17.11.0",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5"
+  }
+}

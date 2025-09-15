@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Clean Real Estate Flyer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            color: #333;
+            width: 800px;
+            height: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .flyer-container {
+            width: 100%;
+            height: 100%;
+            background: white;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .curved-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 0 0 50px 50px;
+            color: white;
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .brand-section {
+            flex: 1;
+        }
+        
+        .star-rating {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .main-heading {
+            font-size: 32px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.3;
+        }
+        
+        .header-image {
+            width: 280px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .content-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .description-block {
+            text-align: center;
+        }
+        
+        .main-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+            margin: 0;
+        }
+        
+        .features-showcase {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .feature-box {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 500;
+            color: #333;
+            border-left: 4px solid #667eea;
+            font-size: 14px;
+        }
+        
+        .image-gallery {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .gallery-img {
+            flex: 1;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        .contact-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        
+        .contact-grid {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .contact-icon {
+            font-size: 18px;
+            background: #667eea;
+            color: white;
+            padding: 8px;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .location-footer {
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .location-text {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .cta-modern {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="flyer-container">
+        <div class="curved-header">
+            <div class="header-content">
+                <div class="brand-section">
+                    <div class="star-rating">⭐ ⭐ ⭐</div>
+                    <h1 class="main-heading">{{Property_Description}}</h1>
+                </div>
+                <img src="{{image_1}}" alt="Main Property" class="header-image" />
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <div class="description-block">
+                <p class="main-description">{{Take_away_Text}}</p>
+            </div>
+            
+            <div class="features-showcase">
+                <div class="feature-box">{{Property_Highlights_line_1}}</div>
+                <div class="feature-box">{{Property_Highlights_line_2}}</div>
+                <div class="feature-box">{{Property_Highlights_line_3}}</div>
+            </div>
+            
+            <div class="image-gallery">
+                <img src="{{image_2}}" alt="Interior 1" class="gallery-img" />
+                <img src="{{image_3}}" alt="Interior 2" class="gallery-img" />
+            </div>
+            
+            <div class="contact-section">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <span>{{Property_Highlights_line_4}}</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <span>{{Property_Highlights_line_5}}</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <span>{{Property_Highlights_line_6}}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="location-footer">
+                <div class="location-text">📍 {{Property_Location}}</div>
+                <div class="cta-modern">{{CTA}}</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
