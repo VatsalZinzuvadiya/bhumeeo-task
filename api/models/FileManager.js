@@ -25,25 +25,39 @@ class FileManager {
   }
 
   async saveUploadedImage(file, slot) {
-    const fileExtension = path.extname(file.originalname);
-    const filename = `${uuidv4()}_${slot}${fileExtension}`;
+    const originalExt = path.extname(file.originalname).toLowerCase();
+    // Determine intended output format based on mimetype / extension
+    let format = 'jpeg';
+    if (file.mimetype === 'image/png' || originalExt === '.png') format = 'png';
+    else if (file.mimetype === 'image/webp' || originalExt === '.webp') format = 'webp';
+    // Normalize extension for the chosen format
+    const outExt = format === 'jpeg' ? '.jpg' : `.${format}`;
+    const filename = `${uuidv4()}_${slot}${outExt}`;
     const filepath = path.join(this.uploadsDir, filename);
 
     try {
-      // Optimize and resize image using Sharp
-      await sharp(file.buffer)
-        .resize(1200, 800, { 
+      // Optimize and resize image using Sharp while preserving/setting format
+      let pipeline = sharp(file.buffer)
+        .resize(1200, 800, {
           fit: 'cover',
-          withoutEnlargement: true 
-        })
-        .jpeg({ quality: 85 })
-        .toFile(filepath);
+          withoutEnlargement: true
+        });
+
+      if (format === 'png') {
+        pipeline = pipeline.png({ compressionLevel: 9, quality: 90 });
+      } else if (format === 'webp') {
+        pipeline = pipeline.webp({ quality: 85 });
+      } else {
+        pipeline = pipeline.jpeg({ quality: 85 });
+      }
+
+      await pipeline.toFile(filepath);
 
       return {
         filename,
         filepath,
         originalName: file.originalname,
-        mimetype: file.mimetype,
+        mimetype: format === 'png' ? 'image/png' : format === 'webp' ? 'image/webp' : 'image/jpeg',
         size: file.size
       };
     } catch (error) {

@@ -21,6 +21,7 @@ const TemplateSelector: React.FC<TemplateSelectorProps> = ({
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
+console.log(templates);
 
   useEffect(() => {
     loadTemplates();
@@ -146,14 +147,14 @@ const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                   {template.description}
                 </CardDescription>
                 
-                {/* Template Preview Placeholder */}
-                <div className="w-full h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-md flex items-center justify-center mb-4">
-                  <div className="text-center text-muted-foreground">
-                    <Eye className="w-8 h-8 mx-auto mb-2" />
-                    <p className="text-xs">Template Preview</p>
-                  </div>
-                </div>
-                
+
+                <div className="w-full h-32 rounded-md overflow-hidden mb-4 border border-gray-200">
+    <img
+      src={template.previewImage}
+      alt={`${template.name} preview`}
+      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+    />
+  </div>
                 {/* Template Info */}
                 <div className="space-y-2 text-xs text-muted-foreground">
                   <div className="flex justify-between">

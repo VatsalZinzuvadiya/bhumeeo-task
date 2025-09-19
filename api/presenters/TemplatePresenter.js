@@ -134,7 +134,6 @@ class TemplatePresenter {
       return JSON.parse(data);
     } catch (error) {
       if (error.code === 'ENOENT') {
-        // File doesn't exist, return empty array
         return [];
       }
       throw error;
@@ -157,21 +156,36 @@ class TemplatePresenter {
     return 'template_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
   }
 
-  replaceTemplateParameters(htmlContent, parameters, images) {
+  async replaceTemplateParameters(htmlContent, parameters, images) {
     let processedHtml = htmlContent;
+    const baseUrl = process.env.SERVER_BASE_URL || 'http://localhost:4000';
 
     // Replace text parameters
     Object.entries(parameters).forEach(([key, value]) => {
       const placeholder = `{{${key}}}`;
-      processedHtml = processedHtml.replace(new RegExp(placeholder, 'g'), value || '');
+      const escaped = placeholder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      processedHtml = processedHtml.replace(new RegExp(escaped, 'g'), value || '');
     });
-
-    // Replace image placeholders
-    images.forEach(image => {
+    for (const image of images) {
       const placeholder = `{{${image.slot}}}`;
-      const imagePath = `/uploads/${image.filename}`;
-      processedHtml = processedHtml.replace(new RegExp(placeholder, 'g'), imagePath);
-    });
+      const escaped = placeholder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const absPath = path.resolve(__dirname, '../uploads', image.filename);
+      const ext = (path.extname(image.filename) || '').toLowerCase();
+      const mime = ext === '.png' ? 'image/png'
+        : (ext === '.webp' ? 'image/webp'
+        : (ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : image.mimetype || 'application/octet-stream'));
+
+      try {
+        const fileBuffer = await fs.readFile(absPath);
+        const base64 = fileBuffer.toString('base64');
+        const dataUrl = `data:${mime};base64,${base64}`;
+        processedHtml = processedHtml.replace(new RegExp(escaped, 'g'), dataUrl);
+      } catch (err) {
+        // Fallback to HTTP URL if reading fails
+        const fileUrl = `${baseUrl}/uploads/${image.filename}`;
+        processedHtml = processedHtml.replace(new RegExp(escaped, 'g'), fileUrl);
+      }
+    }
 
     return processedHtml;
   }
